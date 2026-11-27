@@ -48,7 +48,17 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
 /* إعدادات مشروع Firebase الذي أرسلته */
-const firebaseConfig={apiKey:"AIzaSyDTTZC22Z2EmH5fU9Ly6S05ClL81d5rg7c",authDomain:"hassony-c71fc.firebaseapp.com",databaseURL:"https://hassony-c71fc-default-rtdb.firebaseio.com",projectId:"hassony-c71fc",storageBucket:"hassony-c71fc.firebasestorage.app",messagingSenderId:"279607255565",appId:"1:279607255565:web:eb6159a89024e5ad156b44",measurementId:"G-QT8D342DKF"};
+const firebaseConfig={
+  apiKey:"AIzaSyBq3jRrnvD7C4clkt_qVh9H4s8FyNy-4Vg",
+  authDomain:"hasson-8654e.firebaseapp.com",
+  // ضع هنا رابط Realtime Database الفعلي من Firebase Console بعد إنشاء قاعدة البيانات.
+  databaseURL:"ضع_رابط_Realtime_Database_هنا",
+  projectId:"hasson-8654e",
+  storageBucket:"hasson-8654e.firebasestorage.app",
+  messagingSenderId:"864045285188",
+  appId:"1:864045285188:web:6fbc549bf8bf9076e0e111",
+  measurementId:"G-JCR0XC6Y3F"
+};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.database();
 let intendedRole="admin", currentUser=null, currentRole=null, reqListener=null, taskListener=null;
