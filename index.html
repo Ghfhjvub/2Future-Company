@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="شركة المستقبل للتكنولوجيا — حلول رقمية متكاملة للمؤسسات والأعمال">
 <title>المستقبل للتكنولوجيا | Future Technology</title>
@@ -189,6 +189,13 @@ h1 span{background:linear-gradient(100deg,#b18a68 25%,#f3dfc6 45%,#b18a68 65%);b
 .pv-d{font-size:13px;color:var(--muted);line-height:2}.fd-price.big{color:var(--fg);justify-content:flex-start}.fd-price.big s{color:var(--muted)}.fd-price.big em{background:var(--accent)}
 .pv-req{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.pv-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.pv-row input{padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);outline:none}.pc-buy{margin-top:10px}
 @media(max-width:800px){.fgrid{grid-template-columns:1fr}.pv-main{height:220px}}
+
+/* ===== stability: stop sudden zoom / layout jumps ===== */
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overflow-x:clip;max-width:100vw}
+.mq{overflow:clip;contain:paint}#store{overflow:clip}.evo-chart{overflow:hidden}
+.rot{height:32px;line-height:32px;overflow:hidden;white-space:nowrap}
+#net{width:100vw;height:100vh}
+@media(hover:none){#glow{display:none}}
 </style>
 </head>
 <body>
@@ -679,7 +686,7 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.di
 const c=document.getElementById('net');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const x=c.getContext('2d');let w,h,P=[];const n=()=>Math.min(46,Math.round(innerWidth/30));
 const set=()=>{w=c.width=innerWidth;h=c.height=innerHeight;P=Array.from({length:n()},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
-set();addEventListener('resize',set);
+set();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;set()}});
 (function f(){x.clearRect(0,0,w,h);x.fillStyle=x.strokeStyle='#a77b55';
 for(const a of P){a.x=(a.x+a.vx+w)%w;a.y=(a.y+a.vy+h)%h;x.globalAlpha=.8;x.beginPath();x.arc(a.x,a.y,1.8,0,6.3);x.fill();
 for(const b of P){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.globalAlpha=(1-d/130)*.35;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
@@ -747,7 +754,7 @@ function storeAdmin(){unA&&unA();admProjects();unA=db.collection('orders').order
 const sa=$('#storeAdmin');
 sa.addEventListener('click',async e=>{const b=e.target.closest('[data-o]'),d=e.target.closest('[data-del]');
 try{if(b){const r=db.collection('orders').doc(b.dataset.id);b.dataset.o==='del'?await r.delete():await r.update({status:b.dataset.o,decidedAt:FV()})}
-if(d&&confirm('حذف المشروع وملفه؟')){const id=d.dataset.del,base=db.collection('projects').doc(id),q=await base.collection('chunks').get();for(const c of q.docs)await c.ref.delete();await db.collection('projectSecrets').doc(id).delete().catch(()=>{});await base.delete()}}catch(x){am('تعذر التنفيذ: '+x.message)}});
+if(d&&confirm('حذف المشروع وملفه؟')){const id=d.dataset.del,base=db.collection('projects').doc(id),q=await base.collection('chunks').get();for(const c of q.docs)await c.ref.delete();await db.collection('projectSecrets').doc(id).delete().catch(()=>{});await base.delete()}}catch(x){am(x.code==='permission-denied'?'لا توجد صلاحية: انشر قواعد Firestore الخاصة بالمتجر من ملف firestore-store.rules.txt (Firebase ← Firestore ← Rules ← Publish)، وتأكد أن users/UID لحسابك فيه role = admin.':'تعذر التنفيذ: '+x.message)}});
 const shrink=f=>new Promise(r=>{const im=new Image,u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.7))};im.src=u});
 const b64=f=>new Promise(r=>{const x=new FileReader;x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
 $('#spSave').addEventListener('click',async()=>{const btn=$('#spSave');btn.disabled=true;
@@ -759,7 +766,7 @@ const dsc=$('#spDesc').value.trim();if(dsc)data.desc=dsc;const f=$('#spFile').fi
 if(f){if(f.size>8e6)throw new Error('الملف أكبر من 8MB. استخدم رابط تنزيل.');am('جارٍ رفع الملف...');const old=await base.collection('chunks').get();for(const c of old.docs)await c.ref.delete();const d=await b64(f),n=Math.ceil(d.length/860000);for(let i=0;i<n;i++){await base.collection('chunks').doc(String(i).padStart(3,'0')).set({i,d:d.slice(i*860000,(i+1)*860000)});am(`رفع ${i+1}/${n}`)}Object.assign(data,{chunks:n,fileName:f.name,link:false})}
 else if(link){await db.collection('projectSecrets').doc(id).set({link});Object.assign(data,{link:true,chunks:0})}
 if(!id||!(await base.get()).exists)data.createdAt=FV();await base.set(data,{merge:true});
-am('تم الحفظ بنجاح.');['spName','spDesc','spLink','spImgs','spFile'].forEach(k=>$('#'+k).value='')}catch(x){am(x.message)}finally{btn.disabled=false}});
+am('تم الحفظ بنجاح.');['spName','spDesc','spLink','spImgs','spFile'].forEach(k=>$('#'+k).value='')}catch(x){am(x.code==='permission-denied'?'لا توجد صلاحية: انشر قواعد Firestore الخاصة بالمتجر من ملف firestore-store.rules.txt (Firebase ← Firestore ← Rules ← Publish)، وتأكد أن users/UID لحسابك فيه role = admin.':x.message)}finally{btn.disabled=false}});
 const sp=showPortal;showPortal=function(){sp();if(currentRole==='admin')storeAdmin()};
 })();
 </script>
