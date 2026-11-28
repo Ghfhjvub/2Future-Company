@@ -96,6 +96,23 @@ h1 span,h2 span{background:linear-gradient(100deg,#b18a68 20%,#f4dcbc 45%,#b18a6
 .service.reveal.visible,.step.reveal.visible{transition:transform .25s ease-out,box-shadow .35s,border-color .35s}.service:hover .ico{transform:rotate(-9deg) scale(1.12);background:#a77b55;color:#fff}.service .ico{transition:.4s cubic-bezier(.34,1.56,.64,1)}.step.visible i{animation:icoPop .9s .25s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes icoPop{from{opacity:0;transform:scale(0) rotate(-45deg)}}
 @media(max-width:860px){.sc-item{grid-template-columns:1fr;gap:38px;margin-bottom:76px}.sc-item.flip .sc-media{order:0}.sc-frame,.sc-item.flip .sc-frame{transform:none}.sc-media.reveal:not(.visible){transform:translateY(50px) scale(.95)}.sc-feats li{--fx2:0px}.sc-project{flex-wrap:wrap}.sc-project .btn{margin-inline-start:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.sc-media.reveal:not(.visible){transform:none;filter:none}.sc-feats li{opacity:1;transform:none}.sc-frame,.sc-item.flip .sc-frame{transform:none}#scrollBar{display:none}}
+.reqbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.emplist{display:grid;gap:10px;margin:14px 0}
+.empcard{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--panel2);cursor:pointer;transition:.25s}
+.empcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.empcard b{font-size:13px}
+.empcard small{display:block;color:var(--muted);font-size:10.5px;margin-top:3px}
+.empavatar{width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;font-weight:800;flex-shrink:0;font-size:14px}
+.chatbox{display:flex;flex-direction:column;height:360px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden}
+.chatmsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px}
+.chatbubble{max-width:78%;padding:9px 13px;border-radius:14px;font-size:12.5px;line-height:1.7;background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.chatbubble b{display:block;font-size:10px;color:var(--accent);margin-bottom:3px}
+.chatbubble.me{margin-inline-start:auto;background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.chatbubble.me b{color:var(--onaccent);opacity:.8}
+.chatform{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chatform input{flex:1;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);outline:none}
+.chatempty{color:var(--muted);font-size:12px;text-align:center;margin:auto}
+.projectinfo{font-size:11.5px;color:var(--accent);line-height:1.9;margin-top:4px}
 </style>
 </head>
 <body>
@@ -169,11 +186,21 @@ h1 span,h2 span{background:linear-gradient(100deg,#b18a68 20%,#f4dcbc 45%,#b18a6
  <footer class="company-footer"><div class="wrap"><span>© <span id="companyYear"></span> شركة المستقبل للتكنولوجيا</span><span>نصنع حلول اليوم لمستقبل أفضل.</span><button class="btn ghost small" onclick="closeCompanyPage()">العودة للموقع <i class="fa-solid fa-arrow-left"></i></button></div></footer>
 </section>
 <section id="portal" class="wrap"><div class="portalhead"><div><div class="eyebrow">FUTURE TECHNOLOGY / WORKSPACE</div><h2 id="portalTitle">لوحة التحكم</h2><div class="hint" id="whoami"></div></div><div style="display:flex;gap:8px"><button class="btn ghost small" onclick="backToSite()">الموقع</button><button class="btn primary small" onclick="logout()">تسجيل الخروج</button></div></div>
-<div id="adminArea" class="hidden"><div class="portalgrid"><div class="dashcard"><div class="eyebrow">CLIENT REQUESTS</div><h3>طلبات العملاء</h3><p id="requestCount">0</p></div><div class="dashcard"><div class="eyebrow">TEAM TASKS</div><h3>المهام</h3><p id="taskCount">0</p></div><div class="dashcard"><div class="eyebrow">ADMIN</div><h3>صلاحية الإدارة</h3><p>إدارة الطلبات والمهام.</p></div></div>
+<div id="adminArea" class="hidden"><div class="portalgrid"><div class="dashcard"><div class="eyebrow">CLIENT REQUESTS</div><h3>طلبات العملاء</h3><p id="requestCount">0</p></div><div class="dashcard"><div class="eyebrow">TEAM TASKS</div><h3>المهام</h3><p id="taskCount">0</p></div><div class="dashcard"><div class="eyebrow">ADMIN</div><h3>صلاحية الإدارة</h3><p>تحكم كامل: إسناد الطلبات، بدء المشاريع، وإرسال التفاصيل للعملاء.</p></div></div>
 <div class="portalsection"><h3>طلبات العملاء</h3><div id="requestsList" class="notice">جارٍ تحميل الطلبات...</div></div>
-<div class="portalsection"><h3>إسناد مهمة لموظف</h3><div class="dashcard"><label class="field">UID الموظف<input id="taskUid" placeholder="ضع UID الموظف من Authentication"></label><label class="field">عنوان المهمة<input id="taskTitle" maxlength="120"></label><label class="field">تفاصيل المهمة<textarea id="taskDesc" maxlength="1500"></textarea></label><button class="btn primary" id="createTaskBtn" onclick="createTask()">إسناد المهمة</button><div class="message" id="taskMsg"></div></div></div>
-<div class="portalsection"><h3>جميع المهام</h3><div id="adminTasks" class="notice">جارٍ تحميل المهام...</div></div></div>
-<div id="employeeArea" class="hidden"><div class="dashcard"><h3>مرحباً بك في بوابة الموظفين</h3><p>يمكنك مشاهدة المهام المسندة إلى حسابك وتحديث حالة التنفيذ فقط.</p></div><div class="portalsection"><h3>مهامي</h3><div id="employeeTasks" class="notice">جارٍ تحميل المهام...</div></div></div>
+<div class="portalsection"><h3>إسناد مهمة لموظف (عن طريق UID مباشرة)</h3><div class="dashcard"><label class="field">UID الموظف<input id="taskUid" placeholder="ضع UID الموظف من Authentication"></label><label class="field">عنوان المهمة<input id="taskTitle" maxlength="120"></label><label class="field">تفاصيل المهمة<textarea id="taskDesc" maxlength="1500"></textarea></label><button class="btn primary" id="createTaskBtn" onclick="createTask()">إسناد المهمة</button><div class="message" id="taskMsg"></div></div></div>
+<div class="portalsection"><h3>جميع المهام</h3><div id="adminTasks" class="notice">جارٍ تحميل المهام...</div></div>
+<div class="portalsection"><h3>الرسائل</h3><p class="hint">راسل أي موظف من الموظفين الثلاثة مباشرة، أو افتح مجموعة الموظفين للمتابعة والمشاركة.</p>
+<div class="emplist" id="adminEmpList">جارٍ تحميل الموظفين...</div>
+<button class="btn ghost small" onclick="openGroupModal('مجموعة الموظفين (متابعة الإدارة)')"><i class="fa-solid fa-users"></i> فتح مجموعة الموظفين</button>
+<div class="hint" id="adminChatTitle" style="margin-top:12px">اختر موظفاً أعلاه لبدء المحادثة.</div>
+<div class="chatbox" style="margin-top:8px"><div class="chatmsgs" id="adminChatMsgs"><div class="chatempty">لم تُفتح أي محادثة بعد.</div></div><form class="chatform" id="adminChatForm"><input id="adminChatInput" placeholder="اكتب رسالة..." autocomplete="off" required><button class="btn primary small">إرسال</button></form></div>
+</div></div>
+<div id="employeeArea" class="hidden"><div class="dashcard"><h3>مرحباً بك في بوابة الموظفين</h3><p>استلم المهام من الإدارة، وافق عليها وابدأ العمل، وتواصل مع الإدارة وزملائك.</p></div>
+<div class="portalsection"><h3>مهامي</h3><div id="employeeTasks" class="notice">جارٍ تحميل المهام...</div></div>
+<div class="portalsection"><h3>الرسائل مع الإدارة</h3><div class="chatbox"><div class="chatmsgs" id="employeeChatMsgs"><div class="chatempty">جارٍ تحميل الرسائل...</div></div><form class="chatform" id="employeeChatForm"><input id="employeeChatInput" placeholder="اكتب رسالة للإدارة..." autocomplete="off" required><button class="btn primary small">إرسال</button></form></div></div>
+<div class="portalsection"><h3>فريق العمل</h3><p class="hint">تواصل مع زملائك الموظفين في مجموعة واحدة.</p><button class="btn ghost" onclick="openGroupModal('مجموعة الموظفين')"><i class="fa-solid fa-users"></i> فتح مجموعة الموظفين</button></div>
+</div>
 </section>
 
 <div id="demoOverlay" aria-hidden="true">
@@ -182,14 +209,31 @@ h1 span,h2 span{background:linear-gradient(100deg,#b18a68 20%,#f4dcbc 45%,#b18a6
 </div>
 
 <div class="modal" id="loginModal"><div class="modalcard"><div class="modalhead"><h2 id="loginTitle">دخول الإدارة</h2><button class="close" onclick="closeModal('loginModal')">×</button></div><p class="hint">استخدم البريد وكلمة المرور المسجلين في Firebase Authentication.</p><form id="loginForm"><label class="field">البريد الإلكتروني<input id="loginEmail" type="email" autocomplete="username" required></label><label class="field">كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" required></label><button class="btn primary" id="loginBtn" style="width:100%">دخول آمن</button><div class="message" id="loginMsg" role="status"></div></form></div></div>
-<div class="modal" id="requestModal"><div class="modalcard"><div class="modalhead"><h2>طلب خدمة جديدة</h2><button class="close" onclick="closeModal('requestModal')">×</button></div><form id="requestForm"><label class="field">الاسم<input id="reqName" maxlength="80" required></label><label class="field">رقم الهاتف<input id="reqPhone" maxlength="30" required></label><label class="field">الخدمة المطلوبة<select id="reqService"><option>موقع إلكتروني</option><option>متجر إلكتروني</option><option>نظام صيدلية</option><option>نظام فندق</option><option>نظام مستشفى</option><option>حجز طيران</option><option>منيو مطعم</option><option>تطبيق محاسبي</option><option>تطبيق هاتف</option><option>خدمة أخرى</option></select></label><label class="field">تفاصيل المشروع<textarea id="reqDetails" maxlength="1500" required></textarea></label><button class="btn primary" style="width:100%">إرسال الطلب</button><div class="message" id="requestMsg"></div></form></div></div>
+<div class="modal" id="requestModal"><div class="modalcard"><div class="modalhead"><h2>طلب خدمة جديدة</h2><button class="close" onclick="closeModal('requestModal')">×</button></div><form id="requestForm"><label class="field">الاسم<input id="reqName" maxlength="80" required></label><label class="field">رقم الهاتف<input id="reqPhone" maxlength="30" required></label><label class="field">الخدمة المطلوبة<select id="reqService"><option>موقع إلكتروني</option><option>متجر إلكتروني</option><option>نظام صيدلية</option><option>نظام فندق</option><option>نظام مستشفى</option><option>حجز طيران</option><option>منيو مطعم</option><option>تطبيق محاسبي</option><option>تطبيق هاتف</option><option>خدمة أخرى</option></select></label><label class="field">تفاصيل المشروع<textarea id="reqDetails" maxlength="1500" required placeholder="صِف بالتفصيل ما تريده بالضبط: الصفحات/الميزات المطلوبة، الشكل العام، الميزانية التقريبية، أي ملاحظات أخرى"></textarea></label><button class="btn primary" style="width:100%">إرسال الطلب</button><div class="message" id="requestMsg"></div></form></div></div>
+<div class="modal" id="assignModal"><div class="modalcard"><div class="modalhead"><h2>إسناد الطلب لموظف</h2><button class="close" onclick="closeModal('assignModal')">×</button></div><p class="hint">اختر أحد الموظفين لإنجاز هذا الطلب.</p><div class="emplist" id="assignEmpList">جارٍ تحميل الموظفين...</div><div class="message" id="assignMsg"></div></div></div>
+<div class="modal" id="projectModal"><div class="modalcard"><div class="modalhead"><h2>بدء العمل على المشروع</h2><button class="close" onclick="closeModal('projectModal')">×</button></div><p class="hint">حدد موعد البدء والانتهاء وتكلفة التنفيذ، ثم يمكنك إرسال التفاصيل للعميل مباشرة عبر واتساب قبل بدء العمل.</p>
+<label class="field">تاريخ بدء العمل<input id="projStart" type="date" required></label>
+<label class="field">تاريخ انتهاء المشروع (المتوقع)<input id="projEnd" type="date" required></label>
+<label class="field">تكلفة بناء المشروع<input id="projCost" placeholder="مثال: 850,000 ج.س" required></label>
+<label class="field">ملاحظات وتفاصيل إضافية<textarea id="projNotes" maxlength="800" placeholder="أي شروط دفع، مراحل التسليم، ملاحظات أخرى..."></textarea></label>
+<button class="btn primary" style="width:100%" onclick="saveProjectDetails()">حفظ تفاصيل المشروع</button>
+<div class="message" id="projectMsg"></div></div></div>
+<div class="modal" id="groupModal"><div class="modalcard" style="width:min(560px,100%)"><div class="modalhead"><h2 id="groupModalTitle">مجموعة الموظفين</h2><button class="close" onclick="closeModal('groupModal')">×</button></div><p class="hint">مساحة دردشة مشتركة بين الموظفين لتنسيق العمل معاً.</p>
+<div class="chatbox"><div class="chatmsgs" id="groupChatMsgs"><div class="chatempty">جارٍ تحميل الرسائل...</div></div><form class="chatform" id="groupChatForm"><input id="groupChatInput" placeholder="اكتب رسالة للمجموعة..." autocomplete="off" required><button class="btn primary small">إرسال</button></form></div>
+</div></div>
 <div id="lb" aria-hidden="true"><button id="lbClose" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button><div class="lb-box"><img id="lbImg" alt=""></div></div>
 <a class="floatwa" href="https://wa.me/249118944652" target="_blank" rel="noopener" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a><button class="topbtn" id="topBtn" aria-label="العودة للأعلى"><i class="fa-solid fa-arrow-up"></i></button>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-/* Firebase project: hasson-8654e. Cloud Firestore is used; Realtime Database is not used. */
+/* Firebase project: hasson-8654e. Cloud Firestore is used; Realtime Database is not used.
+   Collections used:
+   - users/{uid}: {role:"admin"|"employee", name?:string} — add a "name" field per employee so it shows nicely in the admin's employee picker and chat list (falls back to email, then UID).
+   - requests/{id}: {name,phone,service,details,status,createdAt, assignedTo?,assignedToName?,taskId?, projectStart?,projectEnd?,cost?,projectNotes?,projectDetailsAt?,sentToClientAt?}
+   - tasks/{id}: {requestId?,assignedTo,assignedToName?,title,description,status,accepted,createdAt,updatedAt,acceptedAt?}
+   - messages/{id}: {channel,text,from,fromName,fromRole,createdAt} — channel is "group" for the employee group chat, or "dm_<employeeUid>" for the admin↔employee direct chat.
+   Make sure exactly up to 3 users have role:"employee" (the admin's assign-to-employee picker shows up to 3). */
 const firebaseConfig = {
   apiKey: "AIzaSyBq3jRrnvD7C4clkt_qVh9H4s8FyNy-4Vg",
   authDomain: "hasson-8654e.firebaseapp.com",
@@ -204,6 +248,8 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 let intendedRole = "admin", currentUser = null, currentRole = null;
 let unsubscribeRequests = null, unsubscribeAdminTasks = null, unsubscribeEmployeeTasks = null;
+let chatSubs = {main:null, group:null};
+let pendingAssignRequestId = null, pendingProjectRequestId = null;
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -292,7 +338,7 @@ function friendlyError(error){
  };
  return map[code] || ("تعذر إكمال العملية ("+(code||"unknown") + "). "+(error?.message||""));
 }
-function stopListeners(){[unsubscribeRequests,unsubscribeAdminTasks,unsubscribeEmployeeTasks].forEach(fn=>{if(typeof fn==="function")fn()});unsubscribeRequests=unsubscribeAdminTasks=unsubscribeEmployeeTasks=null}
+function stopListeners(){[unsubscribeRequests,unsubscribeAdminTasks,unsubscribeEmployeeTasks,chatSubs.main,chatSubs.group].forEach(fn=>{if(typeof fn==="function")fn()});unsubscribeRequests=unsubscribeAdminTasks=unsubscribeEmployeeTasks=null;chatSubs={main:null,group:null}}
 function backToSite(){stopListeners();document.getElementById("portal").classList.remove("active");document.getElementById("publicSite").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
 
 document.getElementById("loginForm").addEventListener("submit",async e=>{
@@ -326,15 +372,149 @@ function loadAdmin(){
  unsubscribeRequests=db.collection("requests").orderBy("createdAt","desc").onSnapshot(snapshot=>{
   const rows=snapshot.docs.map(d=>({id:d.id,...d.data()}));
   document.getElementById("requestCount").textContent=rows.length+" طلب";
-  document.getElementById("requestsList").innerHTML=rows.map(r=>`<div class="dataitem"><div class="datahead"><b>${safeText(r.name)} — ${safeText(r.service)}</b><span class="status">${safeText(r.status||"جديد")}</span></div><p>الهاتف: ${safeText(r.phone)}<br>${safeText(r.details)}<br>تاريخ الطلب: ${r.createdAt?.toDate?r.createdAt.toDate().toLocaleString("ar"): "—"}</p><button class="btn ghost small" onclick="setRequestStatus('${r.id}','قيد المتابعة')">قيد المتابعة</button><button class="btn primary small" onclick="setRequestStatus('${r.id}','مكتمل')">مكتمل</button></div>`).join("")||"لا توجد طلبات بعد.";
+  document.getElementById("requestsList").innerHTML=rows.map(r=>{
+   const projectInfo=(r.projectStart||r.projectEnd||r.cost)?`<div class="projectinfo">${r.projectStart?("بدء العمل: "+safeText(r.projectStart)+" "):""}${r.projectEnd?("• الانتهاء المتوقع: "+safeText(r.projectEnd)+" "):""}${r.cost?("• التكلفة: "+safeText(r.cost)):""}${r.projectNotes?("<br>ملاحظات: "+safeText(r.projectNotes)):""}</div>`:"";
+   const assignedInfo=r.assignedToName?`<div class="projectinfo">الموظف المسند: ${safeText(r.assignedToName)}</div>`:"";
+   return `<div class="dataitem"><div class="datahead"><b>${safeText(r.name)} — ${safeText(r.service)}</b><span class="status">${safeText(r.status||"جديد")}</span></div><p>الهاتف: ${safeText(r.phone)}<br>${safeText(r.details)}<br>تاريخ الطلب: ${r.createdAt?.toDate?r.createdAt.toDate().toLocaleString("ar"): "—"}</p>${assignedInfo}${projectInfo}<div class="reqbtns"><button class="btn ghost small" onclick="setRequestStatus('${r.id}','قيد المتابعة')">قيد المتابعة</button><button class="btn primary small" onclick="setRequestStatus('${r.id}','مكتمل')">مكتمل</button><button class="btn ghost small" onclick="openAssignModal('${r.id}')"><i class="fa-solid fa-user-check"></i> إسناد لموظف</button><button class="btn ghost small" onclick="openProjectModal('${r.id}')"><i class="fa-solid fa-diagram-project"></i> بدء المشروع</button><button class="btn primary small" onclick="sendProjectToClient('${r.id}')"><i class="fa-brands fa-whatsapp"></i> إرسال التفاصيل للعميل</button></div></div>`;
+  }).join("")||"لا توجد طلبات بعد.";
  },err=>document.getElementById("requestsList").textContent=friendlyError(err));
  unsubscribeAdminTasks=db.collection("tasks").orderBy("createdAt","desc").onSnapshot(snapshot=>{
   const rows=snapshot.docs.map(d=>({id:d.id,...d.data()}));
   document.getElementById("taskCount").textContent=rows.length+" مهمة";
-  document.getElementById("adminTasks").innerHTML=rows.map(t=>`<div class="dataitem"><b>${safeText(t.title)}</b><p>${safeText(t.description)}<br>UID الموظف: ${safeText(t.assignedTo)}<br>الحالة: ${safeText(t.status||"جديدة")}</p></div>`).join("")||"لا توجد مهام بعد.";
+  document.getElementById("adminTasks").innerHTML=rows.map(t=>`<div class="dataitem"><b>${safeText(t.title)}</b><p>${safeText(t.description)}<br>الموظف: ${safeText(t.assignedToName||t.assignedTo)}<br>الحالة: ${safeText(t.status||"جديدة")}</p></div>`).join("")||"لا توجد مهام بعد.";
  },err=>document.getElementById("adminTasks").textContent=friendlyError(err));
+ loadAdminEmployeesList();
 }
 async function setRequestStatus(id,status){try{await db.collection("requests").doc(id).update({status})}catch(e){alert(friendlyError(e))}}
+
+function loadAdminEmployeesList(){
+ const list=document.getElementById("adminEmpList");
+ list.textContent="جارٍ تحميل الموظفين...";
+ db.collection("users").where("role","==","employee").limit(3).get().then(snap=>{
+  if(snap.empty){list.innerHTML="لا يوجد موظفون مسجلون بصلاحية employee في users بعد.";return}
+  list.innerHTML=snap.docs.map(d=>{
+   const u=d.data(),name=safeText(u.name||u.email||d.id);
+   return `<div class="empcard" onclick="openAdminChat('${d.id}','${name.replace(/'/g,"\\'")}')"><div><b>${name}</b><small>UID: ${d.id}</small></div><div class="empavatar">${name.slice(0,1)}</div></div>`;
+  }).join("");
+ }).catch(err=>{list.textContent=friendlyError(err)});
+}
+function openAdminChat(uid,name){
+ document.getElementById("adminChatTitle").textContent="محادثة مع: "+name;
+ openChat("dm_"+uid,"adminChatMsgs","adminChatForm","adminChatInput","main");
+}
+function openGroupModal(title){
+ document.getElementById("groupModalTitle").textContent=title;
+ document.getElementById("groupModal").classList.add("open");
+ openChat("group","groupChatMsgs","groupChatForm","groupChatInput","group");
+}
+function renderChatMessage(m){
+ const mine=m.from===currentUser.uid;
+ return `<div class="chatbubble ${mine?"me":""}"><b>${safeText(m.fromName||m.fromRole||"")}</b>${safeText(m.text)}</div>`;
+}
+function openChat(channel,containerId,formId,inputId,slot){
+ if(typeof chatSubs[slot]==="function")chatSubs[slot]();
+ const box=document.getElementById(containerId);
+ box.innerHTML='<div class="chatempty">جارٍ تحميل الرسائل...</div>';
+ /* Sorted on the client (not .orderBy() in the query) so this never needs a Firestore composite index. */
+ chatSubs[slot]=db.collection("messages").where("channel","==",channel).onSnapshot(snap=>{
+  const rows=snap.docs.map(d=>d.data()).sort((a,b)=>(a.createdAt?.toMillis?a.createdAt.toMillis():0)-(b.createdAt?.toMillis?b.createdAt.toMillis():0));
+  box.innerHTML=rows.map(renderChatMessage).join("")||'<div class="chatempty">لا توجد رسائل بعد. ابدأ المحادثة.</div>';
+  box.scrollTop=box.scrollHeight;
+ },err=>{box.textContent=friendlyError(err)});
+ const form=document.getElementById(formId);
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const input=document.getElementById(inputId),text=input.value.trim();
+  if(!text)return;
+  input.value="";
+  try{
+   await db.collection("messages").add({channel,text,from:currentUser.uid,fromName:currentUser.email,fromRole:currentRole,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  }catch(err){alert(friendlyError(err))}
+ };
+}
+function openAssignModal(requestId){
+ pendingAssignRequestId=requestId;
+ document.getElementById("assignMsg").textContent="";
+ const list=document.getElementById("assignEmpList");
+ list.textContent="جارٍ تحميل الموظفين...";
+ document.getElementById("assignModal").classList.add("open");
+ db.collection("users").where("role","==","employee").limit(3).get().then(snap=>{
+  if(snap.empty){list.innerHTML="لا يوجد موظفون مسجلون بصلاحية employee في users بعد.";return}
+  list.innerHTML=snap.docs.map(d=>{
+   const u=d.data(),name=safeText(u.name||u.email||d.id);
+   return `<div class="empcard" onclick="assignToEmployee('${d.id}','${name.replace(/'/g,"\\'")}')"><div><b>${name}</b><small>UID: ${d.id}</small></div><div class="empavatar">${name.slice(0,1)}</div></div>`;
+  }).join("");
+ }).catch(err=>{list.textContent=friendlyError(err)});
+}
+async function assignToEmployee(uid,name){
+ const msg=document.getElementById("assignMsg");
+ msg.textContent="جارٍ الإسناد...";
+ try{
+  const reqDoc=await db.collection("requests").doc(pendingAssignRequestId).get();
+  if(!reqDoc.exists)throw new Error("الطلب غير موجود.");
+  const r=reqDoc.data();
+  const taskRef=await db.collection("tasks").add({
+   requestId:pendingAssignRequestId,assignedTo:uid,assignedToName:name,
+   title:r.service||"مهمة جديدة",description:r.details||"",
+   status:"جديدة",accepted:false,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  await db.collection("requests").doc(pendingAssignRequestId).update({assignedTo:uid,assignedToName:name,taskId:taskRef.id,status:"تم إسناده لموظف"});
+  msg.textContent="تم إسناد الطلب إلى "+name+" بنجاح.";
+  setTimeout(()=>closeModal("assignModal"),900);
+ }catch(e){msg.textContent=e.message||friendlyError(e)}
+}
+function openProjectModal(requestId){
+ pendingProjectRequestId=requestId;
+ document.getElementById("projectMsg").textContent="";
+ document.getElementById("projStart").value="";document.getElementById("projEnd").value="";document.getElementById("projCost").value="";document.getElementById("projNotes").value="";
+ db.collection("requests").doc(requestId).get().then(doc=>{
+  if(!doc.exists)return;
+  const r=doc.data();
+  if(r.projectStart)document.getElementById("projStart").value=r.projectStart;
+  if(r.projectEnd)document.getElementById("projEnd").value=r.projectEnd;
+  if(r.cost)document.getElementById("projCost").value=r.cost;
+  if(r.projectNotes)document.getElementById("projNotes").value=r.projectNotes;
+ });
+ document.getElementById("projectModal").classList.add("open");
+}
+async function saveProjectDetails(){
+ const msg=document.getElementById("projectMsg");
+ const start=document.getElementById("projStart").value,end=document.getElementById("projEnd").value,cost=document.getElementById("projCost").value.trim(),notes=document.getElementById("projNotes").value.trim();
+ if(!start||!end||!cost){msg.textContent="أدخل تاريخ البدء وتاريخ الانتهاء وتكلفة المشروع.";return}
+ msg.textContent="جارٍ الحفظ...";
+ try{
+  await db.collection("requests").doc(pendingProjectRequestId).update({
+   projectStart:start,projectEnd:end,cost,projectNotes:notes,status:"جاري تجهيز تفاصيل المشروع",
+   projectDetailsAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  msg.innerHTML='تم حفظ تفاصيل المشروع بنجاح. <button type="button" class="btn primary small" onclick="sendProjectToClient(\''+pendingProjectRequestId+'\')"><i class="fa-brands fa-whatsapp"></i> إرسال الآن للعميل عبر واتساب</button>';
+ }catch(e){msg.textContent=friendlyError(e)}
+}
+function sendProjectToClient(requestId){
+ db.collection("requests").doc(requestId).get().then(doc=>{
+  if(!doc.exists){alert("تعذر العثور على الطلب.");return}
+  const r=doc.data();
+  if(!r.projectStart||!r.projectEnd||!r.cost){alert('الرجاء إدخال تفاصيل المشروع (تاريخ البدء، تاريخ الانتهاء، التكلفة) أولاً عبر زر "بدء المشروع".');return}
+  const lines=[
+   "مرحباً "+(r.name||"")+"،",
+   "إليك تفاصيل مشروعك مع المستقبل للتكنولوجيا:",
+   "الخدمة المطلوبة: "+(r.service||""),
+   "تاريخ بدء العمل: "+r.projectStart,
+   "تاريخ الانتهاء المتوقع: "+r.projectEnd,
+   "تكلفة تنفيذ المشروع: "+r.cost,
+   r.projectNotes?("ملاحظات: "+r.projectNotes):"",
+   "سنبدأ العمل فور تأكيدكم. شكراً لثقتكم بنا."
+  ].filter(Boolean).join("\n");
+  let digits=(r.phone||"").replace(/[^\d+]/g,"");
+  if(digits.startsWith("+"))digits=digits.slice(1);
+  else if(digits.startsWith("00"))digits=digits.slice(2);
+  else if(digits.startsWith("0"))digits="249"+digits.slice(1);
+  else if(!digits.startsWith("249")&&digits.length<=10)digits="249"+digits;
+  window.open("https://wa.me/"+digits+"?text="+encodeURIComponent(lines),"_blank","noopener");
+  db.collection("requests").doc(requestId).update({status:"تم إرسال التفاصيل للعميل",sentToClientAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});
+ }).catch(err=>alert(friendlyError(err)));
+}
 async function createTask(){
  const uid=document.getElementById("taskUid").value.trim(),title=document.getElementById("taskTitle").value.trim(),description=document.getElementById("taskDesc").value.trim(),msg=document.getElementById("taskMsg"),btn=document.getElementById("createTaskBtn");
  if(!uid||!title){msg.textContent="أدخل UID الموظف وعنوان المهمة.";return}
@@ -349,9 +529,18 @@ async function createTask(){
 function loadEmployee(){
  unsubscribeEmployeeTasks=db.collection("tasks").where("assignedTo","==",currentUser.uid).onSnapshot(snapshot=>{
   const rows=snapshot.docs.map(d=>({id:d.id,...d.data()}));
-  document.getElementById("employeeTasks").innerHTML=rows.map(t=>`<div class="dataitem"><div class="datahead"><b>${safeText(t.title)}</b><span class="status">${safeText(t.status||"جديدة")}</span></div><p>${safeText(t.description)}</p><button class="btn ghost small" onclick="updateTask('${t.id}','قيد التنفيذ')">بدء التنفيذ</button><button class="btn primary small" onclick="updateTask('${t.id}','مكتملة')">إكمال المهمة</button></div>`).join("")||"لا توجد مهام مسندة إليك حالياً.";
+  document.getElementById("employeeTasks").innerHTML=rows.map(t=>{
+   const status=t.status||"جديدة";
+   let actionBtn="";
+   if(status==="جديدة")actionBtn=`<button class="btn primary small" onclick="acceptTask('${t.id}')"><i class="fa-solid fa-check"></i> قبول المهمة</button>`;
+   else if(status==="مقبولة")actionBtn=`<button class="btn primary small" onclick="updateTask('${t.id}','قيد التنفيذ')"><i class="fa-solid fa-play"></i> بدء العمل</button>`;
+   else if(status==="قيد التنفيذ")actionBtn=`<button class="btn primary small" onclick="updateTask('${t.id}','مكتملة')"><i class="fa-solid fa-flag-checkered"></i> إكمال المهمة</button>`;
+   return `<div class="dataitem"><div class="datahead"><b>${safeText(t.title)}</b><span class="status">${safeText(status)}</span></div><p>${safeText(t.description)}</p><div class="reqbtns">${actionBtn}</div></div>`;
+  }).join("")||"لا توجد مهام مسندة إليك حالياً.";
  },err=>document.getElementById("employeeTasks").textContent=friendlyError(err));
+ openChat("dm_"+currentUser.uid,"employeeChatMsgs","employeeChatForm","employeeChatInput","main");
 }
+async function acceptTask(id){try{await db.collection("tasks").doc(id).update({status:"مقبولة",accepted:true,acceptedAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){alert(friendlyError(e))}}
 async function updateTask(id,status){try{await db.collection("tasks").doc(id).update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){alert(friendlyError(e))}}
 document.getElementById("requestForm").addEventListener("submit",async e=>{
  e.preventDefault();const msg=document.getElementById("requestMsg");msg.textContent="جارٍ إرسال الطلب...";
